@@ -2,38 +2,24 @@
 
 /**
  * @file
- * Custom module for node form redirects.
+ * Goes to the content list after a new YSE3 issue is saved.
  */
 
 use Drupal\Core\Form\FormStateInterface;
 
 /**
- * Implements hook_form_alter().
+ * Implements hook_form_FORM_ID_alter() for node_yse3_issue_form.
+ *
+ * This is the form for new issues. The edit form has a different ID.
  */
-function yse_nodeform_ouroboros_form_alter(&$form, FormStateInterface $form_state, $form_id) {
-  // TODO: Hardcoded and gross.  make this work for other content types...
-  if ($form_id == 'node_yse3_issue_form' ) {
-    $form['actions']['submit']['#submit'][] = '_yse_nodeform_ouroboros_redirect_to_edit_form';
-  }
+function yse_nodeform_ouroboros_form_node_yse3_issue_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form['actions']['submit']['#submit'][] = '_yse_nodeform_ouroboros_redirect';
 }
 
 /**
- * Custom submit handler to redirect back to the edit form.
- * For the less hardcoded future, we should be checking
- * $current_user->hasPermission('access content overview') etc.
+ * Form submission handler: redirects to the content list.
  */
-function _yse_nodeform_ouroboros_redirect_to_edit_form(array $form, FormStateInterface $form_state) {  
-  // Clear any destination parameter
-  $request = \Drupal::request();
-  if ($request->query->has('destination')) {
-    $request->query->remove('destination');
-  }
-
-  // Redirect back to the edit form
-  //$node = $form_state->getFormObject()->getEntity();
-  //$form_state->setRedirect('entity.node.edit_form', ['node' => $node->id()]);
-
-  // Redirect to the admin content listing
+function _yse_nodeform_ouroboros_redirect(array $form, FormStateInterface $form_state): void {
   $form_state->setRedirect('system.admin_content');
-
+  $form_state->setIgnoreDestination();
 }
