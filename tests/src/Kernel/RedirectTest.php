@@ -68,6 +68,7 @@ class RedirectTest extends KernelTestBase {
     $values = ['title[0][value]' => $title, 'op' => $button];
     $inputs = (new \DOMXPath(Html::load((string) $response->getContent())))->query('//form//input[@type="hidden"]');
     foreach ($inputs as $input) {
+      $this->assertInstanceOf(\DOMElement::class, $input);
       $values[$input->getAttribute('name')] = $input->getAttribute('value');
     }
     parse_str(http_build_query($values), $post);
