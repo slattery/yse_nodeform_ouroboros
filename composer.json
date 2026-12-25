@@ -1,6 +1,10 @@
 {
   "name": "slattery/yse_nodeform_ouroboros",
-  "description": "Eternal return to the node form after saving",
+  "description": "Goes to the content list after a new YSE3 issue is saved, whatever the destination.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.5"
+  }
 }
