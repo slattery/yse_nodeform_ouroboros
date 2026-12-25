@@ -1,5 +1,8 @@
 name: 'YSE Nodeform Ouroboros'
 type: module
-description: 'Returns node form back to itself after saving regardless of destination'
-core_version_requirement: ^10 || ^11
-package: YSE WebOps
+description: 'Goes to the content list after a new YSE3 issue is saved, whatever the destination.'
+package: 'YSE WebOps'
+version: v3.0.0
+core_version_requirement: ^11.5
+dependencies:
+  - drupal:node
